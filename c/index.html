@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='28' height='20' rx='7' fill='%23ffd426' stroke='%230d2136' stroke-width='2.5'/%3E%3Crect x='6' y='10' width='20' height='7' rx='3' fill='%23e6f5fe' stroke='%230d2136' stroke-width='1.5'/%3E%3Ccircle cx='11.5' cy='13.5' r='1.7' fill='%230d2136'/%3E%3Ccircle cx='20.5' cy='13.5' r='1.7' fill='%230d2136'/%3E%3Cpath d='M11 21q5 4 10 0' fill='none' stroke='%230d2136' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
   <title>品牌名稱｜專屬你的乘車旅程</title>
   <meta name="description" content="專屬你的乘車旅程・貼心服務・舒適安心。歡迎私人預約，讓每一段旅程，都剛剛好。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,11 +59,11 @@
 
               <!-- Happy sparkles & music notes (shown when happy) -->
               <g class="happy-aura" aria-hidden="true">
-                <path d="M52 62l4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9Z" fill="#FFD426" stroke="#0D2136" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M366 56l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#FFD426" stroke="#0D2136" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M342 98V78l16-4v18" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="337" cy="99" r="5" fill="#FFFFFF"/>
-                <circle cx="353" cy="94" r="5" fill="#FFFFFF"/>
+                <path d="M54 58l4 9 9 4-9 4-4 9-4-9-9-4 9-4 4-9Z" fill="#FFD426" stroke="#0D2136" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M332 24l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#FFD426" stroke="#0D2136" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M376 78V54l16-4v20" fill="none" stroke="#0B4F8A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="370" cy="79" r="5.5" fill="#0B4F8A"/>
+                <circle cx="386" cy="74" r="5.5" fill="#0B4F8A"/>
               </g>
 
               <!-- Grumpy moody bubble (shown when grumpy) -->
@@ -158,13 +159,13 @@
                 <!-- Front Bumper & Plate -->
                 <rect x="70" y="178" width="280" height="20" rx="10" fill="#0B4F8A" stroke="#0D2136" stroke-width="4"/>
                 <rect x="174" y="176" width="72" height="20" rx="5" fill="#FFFFFF" stroke="#0D2136" stroke-width="3"/>
-                <text x="210" y="190" text-anchor="middle" font-family="'LXGW Marker Gothic', 'Noto Sans TC', sans-serif" font-size="11" font-weight="900" fill="#0D2136">剛剛好</text>
+                <text x="210" y="190" text-anchor="middle" font-family="'LXGW Marker Gothic', 'Noto Sans TC', sans-serif" font-size="11" font-weight="400" style="font-synthesis: none;" fill="#0D2136">剛剛好</text>
               </g>
             </svg>
           </figure>
 
           <div class="car-cta-col">
-            <button type="button" class="chat-btn" id="chat-toggle-btn" aria-pressed="false">
+            <button type="button" class="chat-btn" id="chat-toggle-btn" disabled>
               <span id="chat-btn-label">想聊聊天</span>
             </button>
             <span class="sr-only" id="car-mood-status" aria-live="polite">臭臉</span>
@@ -192,17 +193,17 @@
             </div>
 
             <div class="physical-fader">
-              <div class="fader-readout" aria-live="polite">
+              <div class="fader-readout">
                 <span class="fader-label">音量</span>
                 <strong class="fader-num" id="music-vol-value">60%</strong>
               </div>
-              <label class="sr-only" for="music-vol-slider">音樂音量滑桿</label>
-              <input class="dash-slider" id="music-vol-slider" type="range" min="0" max="100" step="10" value="60">
+              <label class="sr-only" for="music-vol-slider">音樂音量</label>
+              <input class="dash-slider" id="music-vol-slider" type="range" min="0" max="100" step="10" value="60" aria-valuetext="60%" disabled>
             </div>
 
             <div class="even-btn-row">
-              <button type="button" class="tactile-btn tactile-btn-yellow" id="music-play-btn" aria-pressed="true">暫停</button>
-              <button type="button" class="tactile-btn" id="music-song-btn" aria-live="polite">點歌・第 1 首</button>
+              <button type="button" class="tactile-btn tactile-btn-yellow" id="music-play-btn" disabled>暫停</button>
+              <button type="button" class="tactile-btn" id="music-song-btn" aria-live="polite" disabled>點歌・第 1 首</button>
             </div>
           </section>
 
@@ -217,7 +218,7 @@
 
             <div class="physical-dial-row">
               <!-- Rotary Dial Gauge -->
-              <div class="rotary-dial" id="ac-dial" data-zone="mid" aria-live="polite">
+              <div class="rotary-dial" id="ac-dial" data-zone="mid">
                 <div class="dial-ring" aria-hidden="true">
                   <div class="dial-needle" id="ac-dial-needle"></div>
                 </div>
@@ -232,15 +233,16 @@
                   <span class="fader-label">溫度</span>
                   <span class="fader-num" id="ac-zone-label">適中</span>
                 </div>
-                <label class="sr-only" for="ac-temp-slider">冷氣溫度旋鈕滑桿</label>
-                <input class="dash-slider dash-slider-ac" id="ac-temp-slider" type="range" min="18" max="28" step="1" value="24">
+                <label class="sr-only" for="ac-temp-slider">冷氣溫度</label>
+                <input class="dash-slider dash-slider-ac" id="ac-temp-slider" type="range" min="18" max="28" step="1" value="24" aria-valuetext="24°C 適中" disabled>
               </div>
             </div>
 
             <div class="even-btn-row">
-              <button type="button" class="tactile-btn tactile-btn-cool" id="ac-down-btn">調涼 −1°</button>
-              <button type="button" class="tactile-btn tactile-btn-warm" id="ac-up-btn">調暖 ＋1°</button>
+              <button type="button" class="tactile-btn tactile-btn-cool" id="ac-down-btn" disabled>調涼 −1°</button>
+              <button type="button" class="tactile-btn tactile-btn-warm" id="ac-up-btn" disabled>調暖 ＋1°</button>
             </div>
+            <span class="sr-only" id="ac-btn-announce" aria-live="polite"></span>
           </section>
         </div>
 
@@ -312,7 +314,7 @@
                   <span class="qr-caption">示意圖</span>
                 </div>
                 <div class="line-btn-wrap">
-                  <button type="button" class="line-btn" id="line-demo-btn">加入 LINE（示意）</button>
+                  <button type="button" class="line-btn" id="line-demo-btn" disabled>加入 LINE（示意）</button>
                   <p class="line-feedback" id="line-feedback" aria-live="polite"></p>
                 </div>
               </div>

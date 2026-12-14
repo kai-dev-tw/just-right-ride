@@ -1,6 +1,23 @@
 (() => {
   'use strict';
 
+  // Enable JS-powered controls that start disabled for no-JS graceful fallback
+  [
+    'chat-toggle-btn',
+    'music-vol-slider',
+    'music-play-btn',
+    'music-song-btn',
+    'ac-temp-slider',
+    'ac-down-btn',
+    'ac-up-btn',
+    'line-demo-btn'
+  ].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.disabled = false;
+    }
+  });
+
   // 1. Grumpy-to-happy car toggle
   const carStage = document.getElementById('car-stage');
   const chatBtn = document.getElementById('chat-toggle-btn');
@@ -11,7 +28,6 @@
     chatBtn.addEventListener('click', () => {
       const happy = !carStage.classList.contains('is-happy');
       carStage.classList.toggle('is-happy', happy);
-      chatBtn.setAttribute('aria-pressed', String(happy));
       chatBtnLabel.textContent = happy ? '安靜看風景' : '想聊聊天';
       carMoodStatus.textContent = happy ? '微笑' : '臭臉';
     });
@@ -32,9 +48,10 @@
     if (!volSlider || !volValue || !playBtn || !songBtn || !eqBars) {
       return;
     }
+    const volText = volume === 0 ? '靜音' : `${volume}%`;
     volSlider.value = String(volume);
-    volValue.textContent = volume === 0 ? '靜音' : `${volume}%`;
-    playBtn.setAttribute('aria-pressed', String(isPlaying));
+    volSlider.setAttribute('aria-valuetext', volText);
+    volValue.textContent = volText;
     playBtn.textContent = isPlaying ? '暫停' : '播放';
     songBtn.textContent = `點歌・第 ${songNum} 首`;
     eqBars.classList.toggle('is-paused', !(isPlaying && volume > 0));
@@ -43,9 +60,6 @@
   if (volSlider && playBtn && songBtn) {
     volSlider.addEventListener('input', () => {
       volume = Number(volSlider.value);
-      if (volume > 0 && !isPlaying) {
-        isPlaying = true;
-      }
       renderMusic();
     });
 
@@ -76,50 +90,54 @@
   const acSlider = document.getElementById('ac-temp-slider');
   const acDownBtn = document.getElementById('ac-down-btn');
   const acUpBtn = document.getElementById('ac-up-btn');
+  const acBtnAnnounce = document.getElementById('ac-btn-announce');
 
   const minTemp = 18;
   const maxTemp = 28;
   let temp = 24;
 
-  const renderAc = () => {
+  const getAcZone = (t) => {
+    if (t <= 21) return { key: 'cool', label: '偏涼' };
+    if (t <= 25) return { key: 'mid', label: '適中' };
+    return { key: 'warm', label: '偏暖' };
+  };
+
+  const renderAc = (announceFromButton = false) => {
     if (!acDial || !acNeedle || !acTempValue || !acZoneLabel || !acSlider) {
       return;
     }
+    const zone = getAcZone(temp);
     acTempValue.textContent = String(temp);
     acSlider.value = String(temp);
+    acSlider.setAttribute('aria-valuetext', `${temp}°C ${zone.label}`);
+    acDial.dataset.zone = zone.key;
+    acZoneLabel.textContent = zone.label;
 
     const angle = ((temp - minTemp) / (maxTemp - minTemp)) * 240 - 120;
     acNeedle.style.transform = `rotate(${angle}deg)`;
 
-    if (temp <= 21) {
-      acDial.dataset.zone = 'cool';
-      acZoneLabel.textContent = '偏涼';
-    } else if (temp <= 25) {
-      acDial.dataset.zone = 'mid';
-      acZoneLabel.textContent = '適中';
-    } else {
-      acDial.dataset.zone = 'warm';
-      acZoneLabel.textContent = '偏暖';
+    if (announceFromButton && acBtnAnnounce) {
+      acBtnAnnounce.textContent = `${temp}°C ${zone.label}`;
     }
   };
 
   if (acSlider && acDownBtn && acUpBtn) {
     acSlider.addEventListener('input', () => {
       temp = Number(acSlider.value);
-      renderAc();
+      renderAc(false);
     });
 
     acDownBtn.addEventListener('click', () => {
       temp = Math.max(minTemp, temp - 1);
-      renderAc();
+      renderAc(true);
     });
 
     acUpBtn.addEventListener('click', () => {
       temp = Math.min(maxTemp, temp + 1);
-      renderAc();
+      renderAc(true);
     });
 
-    renderAc();
+    renderAc(false);
   }
 
   // 4. LINE demo button
