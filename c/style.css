@@ -87,7 +87,8 @@ button {
   background: var(--yellow);
   color: var(--ink);
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   text-decoration: none;
   border: 2px solid var(--ink);
 }
@@ -98,9 +99,14 @@ button {
 
 .container {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1120px;
   margin-inline: auto;
   padding-inline: 16px;
+}
+
+.punct {
+  font-family: var(--font-body);
+  font-weight: 900;
 }
 
 /* Header: Single Row at 375px+ */
@@ -124,7 +130,8 @@ button {
   white-space: nowrap;
   text-decoration: none;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 1.15rem;
   color: var(--white);
   letter-spacing: 0.02em;
@@ -150,7 +157,8 @@ button {
   white-space: nowrap;
   text-decoration: none;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 0.95rem;
   color: var(--white);
   transition: background-color 150ms ease;
@@ -175,7 +183,7 @@ button {
 .hero-band {
   position: relative;
   background: linear-gradient(180deg, #d7effe 0%, var(--sky) 65%, var(--sky-deep) 100%);
-  padding-top: 24px;
+  padding-top: 16px;
   overflow: hidden;
 }
 
@@ -210,8 +218,8 @@ button {
 
 .highway-sign {
   width: 100%;
-  max-width: 780px;
-  padding: 20px 22px;
+  max-width: 720px;
+  padding: 16px 22px;
   border-radius: 20px;
   background: var(--sign-blue);
   color: var(--white);
@@ -223,10 +231,11 @@ button {
 }
 
 .sign-sub {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
   color: var(--yellow);
   letter-spacing: 0.06em;
 }
@@ -234,15 +243,16 @@ button {
 .highway-sign h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2rem, 6.2vw, 3.6rem);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(1.95rem, 5.2vw, 3.2rem);
   line-height: 1.14;
   color: var(--white);
 }
 
 .sign-driver {
-  margin: 10px 0 0;
-  font-size: 0.96rem;
+  margin: 8px 0 0;
+  font-size: 0.94rem;
   font-weight: 700;
   color: #e4f3ff;
 }
@@ -251,18 +261,18 @@ button {
 .road-stage {
   position: relative;
   z-index: 2;
-  margin-top: 18px;
-  padding-bottom: 28px;
+  margin-top: 10px;
+  padding-bottom: 24px;
 }
 
-/* Bottom 46% is the full-bleed asphalt road */
+/* Mobile: solid asphalt lower band; lane dashes run behind the tires above the button */
 .road-stage::before {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 46%;
+  height: 54%;
   background: var(--asphalt);
   z-index: 0;
 }
@@ -271,7 +281,7 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 46%;
+  bottom: 54%;
   height: 8px;
   background: var(--sign-blue);
   border-top: 3px solid var(--ink);
@@ -282,14 +292,14 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 18%;
+  bottom: 104px;
   height: 8px;
   background: repeating-linear-gradient(
     90deg,
     var(--yellow) 0 46px,
     transparent 46px 88px
   );
-  opacity: 0.9;
+  opacity: 0.95;
   z-index: 1;
 }
 
@@ -299,13 +309,13 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 20px;
 }
 
 .car-poster {
   margin: 0;
   width: 100%;
-  max-width: 560px;
+  max-width: 620px;
 }
 
 .car-svg {
@@ -317,7 +327,6 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
 }
 
 .chat-btn {
@@ -333,24 +342,25 @@ button {
   border: 3px solid var(--ink);
   box-shadow: 0 5px 0 var(--ink);
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 1.25rem;
   letter-spacing: 0.03em;
   transition: transform 140ms ease, box-shadow 140ms ease, background-color 180ms ease, color 180ms ease;
 }
 
-.chat-btn:hover {
+.chat-btn:hover:not(:disabled) {
   background: var(--yellow-hover);
   transform: translateY(-2px);
   box-shadow: 0 7px 0 var(--ink);
 }
 
-.chat-btn:active {
+.chat-btn:active:not(:disabled) {
   transform: translateY(3px);
   box-shadow: 0 2px 0 var(--ink);
 }
 
-.chat-btn[aria-pressed="true"] {
+.road-stage.is-happy .chat-btn {
   background: var(--white);
   color: var(--sign-blue-deep);
 }
@@ -361,24 +371,15 @@ button {
   box-shadow: 0 0 0 6px var(--ink);
 }
 
-.car-mood-status {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 900;
-  font-size: 0.92rem;
-  color: var(--yellow);
-  letter-spacing: 0.06em;
-}
-
-/* Car SVG Mood Animations */
+/* Car SVG Mood Animations (under 5s per WCAG 2.2.2) */
 .car-chassis {
   transform-box: fill-box;
   transform-origin: center bottom;
-  animation: car-idle 2.8s ease-in-out infinite;
+  animation: car-idle 1.4s ease-in-out 3;
 }
 
 .road-stage.is-happy .car-chassis {
-  animation: car-happy-hop 1.35s ease-in-out infinite;
+  animation: car-happy-hop 1.1s ease-in-out 3;
 }
 
 .eyes-happy,
@@ -463,7 +464,8 @@ button {
 .extra-service h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 1.45rem;
   color: var(--yellow);
   line-height: 1.2;
@@ -490,7 +492,7 @@ button {
   border-radius: 3px;
   background: var(--yellow);
   height: 10px;
-  animation: eq-dance 0.95s ease-in-out infinite alternate;
+  animation: eq-dance 0.9s ease-in-out 4 alternate;
 }
 
 .eq-bars span:nth-child(2) { height: 22px; animation-delay: 140ms; }
@@ -529,7 +531,8 @@ button {
 
 .fader-num {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 1.35rem;
   font-variant-numeric: tabular-nums;
   color: var(--white);
@@ -662,7 +665,8 @@ button {
 
 .dial-temp {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 1.9rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -671,6 +675,8 @@ button {
 
 .dial-unit {
   font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 0.9rem;
   color: #b7d7f0;
 }
@@ -700,16 +706,17 @@ button {
   border: 2px solid #050a0f;
   box-shadow: 0 4px 0 #050a0f;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 1rem;
   transition: transform 120ms ease, box-shadow 120ms ease, background-color 140ms ease;
 }
 
-.tactile-btn:hover {
+.tactile-btn:hover:not(:disabled) {
   background: #2e465e;
 }
 
-.tactile-btn:active {
+.tactile-btn:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: 0 2px 0 #050a0f;
 }
@@ -719,7 +726,7 @@ button {
   color: var(--ink);
 }
 
-.tactile-btn-yellow:hover {
+.tactile-btn-yellow:hover:not(:disabled) {
   background: var(--yellow-hover);
 }
 
@@ -727,7 +734,7 @@ button {
   background: #174c78;
 }
 
-.tactile-btn-cool:hover {
+.tactile-btn-cool:hover:not(:disabled) {
   background: #1e5e94;
 }
 
@@ -735,7 +742,7 @@ button {
   background: #764410;
 }
 
-.tactile-btn-warm:hover {
+.tactile-btn-warm:hover:not(:disabled) {
   background: #8e5315;
 }
 
@@ -790,10 +797,11 @@ button {
 .giant-quote {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(1.42rem, 4.4vw, 3.15rem);
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(1.5rem, 6.8vw, 6.2rem);
+  line-height: 1.32;
+  letter-spacing: 0.01em;
 }
 
 .quote-line {
@@ -805,10 +813,11 @@ button {
 }
 
 .quote-author {
-  margin: 22px 0 0;
+  margin: 26px 0 0;
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
   color: var(--sign-blue-deep);
 }
 
@@ -821,10 +830,15 @@ button {
 .invitation-heading {
   margin: 0 0 26px;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: clamp(1.55rem, 4vw, 2.4rem);
-  line-height: 1.28;
+  line-height: 1.32;
   color: var(--ink);
+}
+
+.invitation-heading .clause {
+  display: block;
 }
 
 .ride-ticket {
@@ -857,7 +871,8 @@ button {
 .ticket-label {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 1.12rem;
   color: var(--sign-blue-deep);
 }
@@ -865,7 +880,8 @@ button {
 .ticket-phone-num {
   margin: 2px 0 0;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: clamp(1.75rem, 5vw, 2.4rem);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.03em;
@@ -906,7 +922,8 @@ button {
 
 .qr-caption {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 0.8rem;
   color: var(--ink);
 }
@@ -932,20 +949,27 @@ button {
   border: 2.5px solid var(--ink);
   box-shadow: 0 4px 0 var(--ink);
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 1rem;
   transition: transform 130ms ease, box-shadow 130ms ease, background-color 140ms ease;
 }
 
-.line-btn:hover {
+.line-btn:hover:not(:disabled) {
   background: var(--line-green-hover);
   transform: translateY(-2px);
   box-shadow: 0 6px 0 var(--ink);
 }
 
-.line-btn:active {
+.line-btn:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: 0 2px 0 var(--ink);
+}
+
+button:disabled,
+input:disabled {
+  opacity: 0.58;
+  cursor: default;
 }
 
 .line-feedback {
@@ -1009,7 +1033,8 @@ button {
 
 .stub-brand {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 1.2rem;
 }
 
@@ -1029,7 +1054,8 @@ button {
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: 0.92rem;
   transform: rotate(-10deg);
   background: rgba(255, 255, 255, 0.7);
@@ -1060,7 +1086,8 @@ button {
 .closing-line {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 400;
+  font-synthesis: none;
   font-size: clamp(1.18rem, 3vw, 1.5rem);
   color: var(--yellow);
 }
@@ -1106,6 +1133,10 @@ button {
 
 /* Tablet & Desktop Breakpoints */
 @media (min-width: 720px) {
+  .invitation-heading .clause {
+    display: inline-block;
+  }
+
   .dash-controls-grid {
     grid-template-columns: 1fr 1fr;
     gap: 38px;
@@ -1140,19 +1171,39 @@ button {
 
 @media (min-width: 840px) {
   .hero-band {
-    padding-top: 34px;
+    padding-top: 22px;
+  }
+
+  .road-stage {
+    padding-bottom: 34px;
+  }
+
+  .road-stage::before {
+    height: 44%;
+  }
+
+  .road-shoulder {
+    bottom: 44%;
+  }
+
+  .road-lanes {
+    bottom: 24px;
   }
 
   .road-content {
     flex-direction: row;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
-    gap: 28px;
+    gap: 18px;
+  }
+
+  .car-poster {
+    max-width: 660px;
   }
 
   .car-cta-col {
-    padding-bottom: 36px;
     align-items: flex-start;
+    margin-bottom: 58px;
   }
 
   .ride-ticket {
@@ -1196,6 +1247,12 @@ button {
     justify-content: space-between;
     text-align: center;
     padding: 24px 18px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .car-poster {
+    max-width: 740px;
   }
 }
 
