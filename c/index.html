@@ -39,9 +39,9 @@
 
       <div class="container hero-sign-wrap">
         <div class="highway-sign">
-          <p class="sign-sub">貼心服務・舒適安心</p>
+          <p class="sign-sub">貼心服務<span class="punct">・</span>舒適安心</p>
           <h1 id="hero-title">專屬你的乘車旅程</h1>
-          <p class="sign-driver">品牌名稱・司機姓名</p>
+          <p class="sign-driver">品牌名稱<span class="punct">・</span>司機姓名</p>
         </div>
       </div>
 
@@ -73,8 +73,9 @@
                 <circle cx="369" cy="48" r="3" fill="#0D2136"/>
               </g>
 
-              <!-- Ground shadow -->
-              <ellipse cx="210" cy="216" rx="136" ry="14" fill="#09121B" opacity="0.58"/>
+              <!-- Tire-only shadows (keeps lane dashes between wheels crisp) -->
+              <ellipse cx="109" cy="214" rx="28" ry="6.5" fill="#081018"/>
+              <ellipse cx="311" cy="214" rx="28" ry="6.5" fill="#081018"/>
 
               <g class="car-chassis">
                 <!-- Tires -->
@@ -166,7 +167,7 @@
             <button type="button" class="chat-btn" id="chat-toggle-btn" aria-pressed="false">
               <span id="chat-btn-label">想聊聊天</span>
             </button>
-            <p class="car-mood-status" id="car-mood-status" aria-live="polite">臭臉</p>
+            <span class="sr-only" id="car-mood-status" aria-live="polite">臭臉</span>
           </div>
         </div>
       </div>
@@ -280,10 +281,10 @@
       <div class="container">
         <h2 id="quote-heading" class="sr-only">司機的話</h2>
         <blockquote class="giant-quote">
-          <span class="quote-line">司機沉默不是嚴肅，</span>
-          <span class="quote-line">臭臉是原廠瑕疵，</span>
-          <span class="quote-line">不打擾是我的溫柔，</span>
-          <span class="quote-line">也可以一起<span class="keep-together">笑說人生。</span></span>
+          <span class="quote-line">司機沉默不是嚴肅<span class="punct">，</span></span>
+          <span class="quote-line">臭臉是原廠瑕疵<span class="punct">，</span></span>
+          <span class="quote-line">不打擾是我的溫柔<span class="punct">，</span></span>
+          <span class="quote-line">也可以一起<span class="keep-together">笑說人生<span class="punct">。</span></span></span>
         </blockquote>
         <p class="quote-author">—— 司機姓名</p>
       </div>
@@ -292,7 +293,7 @@
     <!-- Band 4: Full-Width Sky Invitation + Single Perforated Ride Ticket -->
     <section id="ticket" class="ticket-band" aria-labelledby="ticket-title">
       <div class="container">
-        <h2 id="ticket-title" class="invitation-heading">歡迎私人預約，讓每一段旅程，都剛剛好</h2>
+        <h2 id="ticket-title" class="invitation-heading"><span class="clause">歡迎私人預約<span class="punct">，</span></span><span class="clause">讓每一段旅程<span class="punct">，</span></span><span class="clause">都剛剛好</span></h2>
 
         <div class="ride-ticket" aria-label="私人預約乘車票券">
           <div class="ticket-main">
@@ -304,7 +305,7 @@
             <div class="ticket-divider" aria-hidden="true"></div>
 
             <div class="ticket-block ticket-line">
-              <h3 class="ticket-label">掃描 QR Code 加入 LINE，預約專屬旅程！</h3>
+              <h3 class="ticket-label">掃描 QR Code 加入 LINE<span class="punct">，</span>預約專屬旅程！</h3>
               <div class="ticket-line-row">
                 <div class="qr-wrap">
                   <img src="../assets/mock-line-qr.svg" width="124" height="124" alt="LINE 預約示意 QR Code">
@@ -356,7 +357,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="closing-line">貴賓您好，歡迎搭乘，期待為您服務</p>
+      <p class="closing-line">貴賓您好<span class="punct">，</span>歡迎搭乘<span class="punct">，</span>期待為您服務</p>
       <p class="footer-brand">品牌名稱・司機姓名</p>
     </div>
   </footer>
