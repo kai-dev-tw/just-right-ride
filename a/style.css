@@ -1,0 +1,419 @@
+/* 晨葉：奶油紙、橄欖枝、銅色明體 */
+
+:root {
+  --paper: #f7f1de;
+  --card: #fffdf6;
+  --wash: #e8e6c9;
+  --ink: #3a2e22;
+  --copper: #87481f;
+  --copper-deep: #6b3716;
+  --olive: #4a5230;
+  --rule: #c9a982;
+
+  --ming: "Noto Serif TC", "Cactus Classical Serif", "Songti TC", "PMingLiU", serif;
+  --kai: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-SB", "Songti TC", serif;
+
+  --gutter: clamp(1.25rem, 5cqw, 5rem);
+  --bar: 4rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--ming); font-weight: 400; color: var(--copper); }
+
+html {
+  scroll-padding-top: var(--bar);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  container-type: inline-size;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.8 var(--kai);
+}
+
+a { color: inherit; }
+svg { display: block; }
+.sprite { position: absolute; }
+main:focus, section:focus { outline: none; }
+
+:focus-visible {
+  outline: 3px solid var(--olive);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: .5rem;
+  left: .5rem;
+  padding: .5rem 1rem;
+  background: var(--card);
+  transform: translateY(-200%);
+}
+.skip:focus { transform: none; }
+
+.btn {
+  display: inline-block;
+  min-height: 3.25rem;
+  padding: .7rem 1.6rem;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--copper);
+  color: #fffaf0;
+  font: 700 1.125rem/1.65 var(--kai);
+  letter-spacing: .06em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--copper-deep); }
+.btn:active { transform: translateY(1px); }
+.btn small { font-size: .9rem; font-weight: 400; }
+.olive { background: var(--olive); }
+.olive:hover { background: #363d21; }
+
+/* ── 頁首 ── */
+.bar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+  padding-inline: var(--gutter);
+  background: linear-gradient(var(--paper) 70%, rgb(247 241 222 / 0));
+}
+.brand {
+  font: 400 1.5rem/1 var(--ming);
+  letter-spacing: .12em;
+  color: var(--copper);
+  text-decoration: none;
+  padding-block: .6rem;
+}
+.bar nav { display: flex; align-items: center; gap: clamp(1rem, 3cqw, 2.25rem); }
+.opt { display: none; padding-block: .4rem; text-decoration: none; }
+.opt:hover { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .45em; }
+.book {
+  padding: .35rem 1.2rem;
+  border: 1.5px solid var(--copper);
+  border-radius: .5rem;
+  color: var(--copper);
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-decoration: none;
+}
+.book:hover { background: var(--copper); color: #fffaf0; }
+
+/* ── 橄欖枝 ── */
+.shade { fill: var(--shade, #5d5c2c); opacity: .15; filter: blur(9px); }
+.far { opacity: .5; }
+
+/* 載入時一陣晨風吹過，之後靜止 */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero .tw { animation: breeze 5.5s ease-in-out .3s 1 both; }
+  .hero .tw:nth-of-type(3n+1) { animation-delay: .55s; animation-duration: 6.2s; }
+  .hero .tw:nth-of-type(3n+2) { animation-delay: .8s; animation-duration: 5.8s; }
+  .hero .car { animation: arrive 4.5s cubic-bezier(.2, .7, .25, 1) .2s 1 both; }
+  .tags li:hover { animation: swing 2.4s ease-in-out 1; }
+}
+@keyframes breeze {
+  0%, 100% { transform: rotate(0); }
+  18% { transform: rotate(-2.6deg); }
+  40% { transform: rotate(1.7deg); }
+  62% { transform: rotate(-.9deg); }
+  82% { transform: rotate(.35deg); }
+}
+@keyframes arrive { from { transform: translateX(-60cqw); } }
+@keyframes swing {
+  20% { transform: rotate(1.8deg); }
+  45% { transform: rotate(-1.2deg); }
+  70% { transform: rotate(.5deg); }
+}
+
+/* ── 首屏 ── */
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  min-height: clamp(35rem, calc(100svh - var(--bar)), 50rem);
+  padding: 2rem var(--gutter) 6rem;
+  overflow-x: clip;
+}
+.bough {
+  position: absolute;
+  top: -4rem;
+  left: -5.5rem;
+  width: 30rem;
+  transform: rotate(32deg);
+  transform-origin: 0 0;
+  height: auto;
+  overflow: visible;
+}
+.hero-text {
+  position: relative;
+  display: grid;
+  justify-items: end;
+  row-gap: 1.25rem;
+}
+h1 {
+  --size: clamp(4rem, 21cqw, 5.5rem);
+  writing-mode: vertical-rl;
+  font-size: var(--size);
+  line-height: 1.16;
+  letter-spacing: .04em;
+}
+h1 span { display: block; }
+/* 左行低半字，讓兩行字錯落 */
+h1 span + span { margin-inline-start: .5em; }
+.sub {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: .06em;
+}
+
+.road {
+  position: absolute;
+  inset: auto 0 2rem;
+  border-bottom: 1.5px solid var(--rule);
+  color: var(--copper);
+}
+.road .car {
+  width: 6.5rem;
+  margin: 0 var(--gutter) -.14rem auto;
+}
+.hero .car { margin-right: 52cqw; }
+
+/* ── 服務：掛在枝上的紙籤 ── */
+.services {
+  --bough: max(100cqw, 60rem);
+  position: relative;
+  padding: 2.5rem 0 5rem;
+  overflow: hidden;
+}
+.line-bough {
+  position: absolute;
+  top: 2.5rem;
+  left: 50%;
+  width: var(--bough);
+  height: auto;
+  margin-left: calc(var(--bough) / -2);
+  overflow: visible;
+}
+.tags {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 10rem));
+  justify-content: center;
+  column-gap: clamp(1rem, 7cqw, 3rem);
+  /* 枝幹在圖中約 45% 高處 */
+  padding: calc(var(--bough) * .0905) 1rem 0;
+}
+.tags li {
+  --drop: 5rem;
+  --reach: 0rem;
+  position: relative;
+  padding-top: var(--drop);
+  transform-origin: 50% 0;
+}
+.tags li::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--reach) * -1);
+  left: calc(50% - 1px);
+  width: 2px;
+  height: calc(var(--drop) + var(--reach) + 1.15rem);
+  background: var(--copper);
+  z-index: 1;
+}
+.tags li:nth-child(2) { --drop: 8rem; }
+.tags li:nth-child(3) { --drop: 2.5rem; --reach: 3rem; }
+.tags li:nth-child(4) { --drop: 4.5rem; }
+
+.tag {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.1rem;
+  min-height: 25rem;
+  align-content: start;
+  padding: 2.4rem .75rem 1.5rem;
+  border-radius: 1.1rem;
+  background: var(--card);
+  box-shadow: 0 1px 0 #e2d3b4, 0 14px 26px -14px rgb(92 78 38 / .38);
+}
+/* 穿線孔 */
+.tag::before {
+  content: "";
+  position: absolute;
+  top: .8rem;
+  width: .8rem;
+  height: .8rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.ico {
+  width: 4.25rem;
+  padding: .85rem;
+  border-radius: 50%;
+  background: #eeecd3;
+  fill: none;
+  stroke: var(--copper);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.v { writing-mode: vertical-rl; }
+.v h3 { font-size: 1.9rem; line-height: 1.3; letter-spacing: .12em; }
+.v p { margin-block-start: .5rem; margin-inline-start: 2.4rem; line-height: 1.5; letter-spacing: .06em; white-space: nowrap; }
+
+/* ── 司機的話 ── */
+.words {
+  position: relative;
+  display: grid;
+  justify-content: center;
+  padding: clamp(5rem, 11cqw, 9rem) var(--gutter);
+  background: var(--wash);
+  overflow: hidden;
+}
+.dapple { --shade: #6b7430; position: absolute; inset: 0; width: 100%; height: 100%; }
+.words figure { position: relative; }
+.words blockquote {
+  font-size: clamp(1.75rem, 8.2cqw, 3.5rem);
+  line-height: 1.75;
+  letter-spacing: .02em;
+}
+.words span { display: block; }
+.words figcaption {
+  margin-top: 1.5rem;
+  font: 400 1.375rem/1.5 var(--ming);
+  letter-spacing: .12em;
+  color: var(--copper-deep);
+  text-align: end;
+}
+
+/* ── 預約 ── */
+.contact {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  justify-content: center;
+  grid-template-columns: minmax(0, 34rem);
+  padding: 12rem var(--gutter) clamp(5rem, 10cqw, 8rem);
+  overflow: hidden;
+}
+h2 { font-size: clamp(2.25rem, 11cqw, 3.75rem); line-height: 1.5; letter-spacing: .04em; }
+h2 span { display: block; }
+.sprig {
+  position: absolute;
+  z-index: 1;
+  top: -1rem;
+  right: -1rem;
+  width: 12.5rem;
+  height: auto;
+  overflow: visible;
+  transform: scaleX(-1);
+  pointer-events: none;
+}
+.card {
+  position: relative;
+  padding: clamp(1.5rem, 6cqw, 3rem);
+  border-radius: 1.5rem;
+  background: var(--card);
+  box-shadow: 0 1px 0 #e2d3b4, 0 26px 48px -26px rgb(92 78 38 / .42);
+}
+.phone { padding-bottom: 1.5rem; border-bottom: 1.5px solid var(--rule); }
+.num {
+  font: 400 clamp(2rem, 10.4cqw, 3.5rem)/1.25 var(--ming);
+  color: var(--copper);
+  white-space: nowrap;
+}
+.line { display: grid; gap: 1.5rem; padding-top: 1.75rem; }
+.line-text { display: grid; gap: 1rem; align-content: center; }
+.line-text span { display: inline-block; }
+.line-text .btn { justify-self: stretch; }
+.status { font-size: 1rem; line-height: 1.6; }
+.qr { width: 10rem; text-align: center; justify-self: center; }
+.qr img { display: block; width: 100%; height: auto; border-radius: .5rem; }
+.qr figcaption { line-height: 1.6; }
+
+/* ── 結尾 ── */
+footer { position: relative; padding: 1rem var(--gutter) 1.75rem; }
+.closing {
+  font: 400 clamp(1.75rem, 8cqw, 2.75rem)/1.6 var(--ming);
+  letter-spacing: .06em;
+  color: var(--copper);
+}
+.closing span { display: inline-block; }
+footer .road { position: static; margin: 2.5rem calc(var(--gutter) * -1) 1.25rem; }
+.fine { font-size: 1rem; }
+.fine span { display: block; }
+
+/* ── 手機上先給按鈕，QR Code 留給另一台裝置掃 ── */
+@container (max-width: 34rem) {
+  .line-text { order: -1; }
+}
+
+@container (min-width: 34rem) {
+  .opt { display: block; }
+  .line { grid-template-columns: 10rem 1fr; }
+  /* 最長一行含縮排約 14.3 字寬，不可折行 */
+  .words blockquote { font-size: clamp(1.75rem, 6.1cqw, 3.5rem); }
+  .words span:nth-child(2) { margin-left: 2em; }
+  .words span:nth-child(3) { margin-left: 1em; }
+  .words span:nth-child(4) { margin-left: 3em; }
+}
+
+@container (min-width: 50rem) {
+  body > * { --gutter: max(5cqw, calc((100cqw - 76rem) / 2)); }
+
+  .bough { top: -2.5rem; left: -4rem; width: min(70cqw, 60rem); transform: rotate(-8deg); }
+  .hero { padding-block: 1rem 5.5rem; }
+  .hero-text { grid-template-columns: auto auto; column-gap: 2rem; row-gap: 2.5rem; }
+  .hero .btn { grid-column: 1 / -1; }
+  h1 { grid-area: 1 / 2; --size: clamp(5rem, min(9.4cqw, 14svh), 7.5rem); }
+  .sub { grid-area: 1 / 1; align-self: end; writing-mode: vertical-rl; font-size: 1.5rem; letter-spacing: .22em; }
+  .road .car { width: 8rem; }
+  .hero .car { margin-inline: min(30cqw, 22rem) auto; }
+
+  .tags {
+    grid-template-columns: repeat(4, minmax(0, 10.5rem));
+    column-gap: clamp(1rem, 5.5cqw, 6rem);
+  }
+  .tags li:nth-child(1) { --drop: 7rem; }
+  .tags li:nth-child(2) { --drop: 11.5rem; }
+  .tags li:nth-child(3) { --drop: 8.5rem; --reach: 0rem; }
+  .tags li:nth-child(4) { --drop: 13rem; }
+
+  footer { padding-top: 3rem; }
+  .fine { display: flex; justify-content: space-between; }
+}
+
+@container (min-width: 64rem) {
+  .contact {
+    grid-template-columns: auto minmax(0, 35rem);
+    justify-content: space-between;
+    align-items: center;
+    gap: clamp(3rem, 8cqw, 8rem);
+  }
+  h2 { font-size: clamp(2.5rem, 4.6cqw, 3.75rem); }
+  .sprig { top: -1rem; right: -1rem; width: clamp(22rem, calc(41cqw - 10.8rem), 34rem); transform: rotate(-24deg) translateX(-100%) scaleX(-1); transform-origin: 100% 0; }
+}
