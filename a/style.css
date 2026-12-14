@@ -83,7 +83,7 @@ main:focus, section:focus { outline: none; }
 }
 .btn:hover { background: var(--copper-deep); }
 .btn:active { transform: translateY(1px); }
-.btn small { font-size: .9rem; font-weight: 400; }
+.btn small { white-space: nowrap; font-size: .9rem; font-weight: 400; }
 .olive { background: var(--olive); }
 .olive:hover { background: #363d21; }
 
@@ -349,7 +349,7 @@ h2 span { display: block; }
 .line { display: grid; gap: 1.5rem; padding-top: 1.75rem; }
 .line-text { display: grid; gap: 1rem; align-content: center; }
 .line-text span { display: inline-block; }
-.line-text .btn { justify-self: stretch; }
+.line-text .btn { justify-self: stretch; padding-inline: .5rem; }
 .status { font-size: 1rem; line-height: 1.6; }
 .qr { width: 10rem; text-align: center; justify-self: center; }
 .qr img { display: block; width: 100%; height: auto; border-radius: .5rem; }
@@ -367,14 +367,9 @@ footer .road { position: static; margin: 2.5rem calc(var(--gutter) * -1) 1.25rem
 .fine { font-size: 1rem; }
 .fine span { display: block; }
 
-/* ── 手機上先給按鈕，QR Code 留給另一台裝置掃 ── */
-@container (max-width: 34rem) {
-  .line-text { order: -1; }
-}
-
 @container (min-width: 34rem) {
   .opt { display: block; }
-  .line { grid-template-columns: 10rem 1fr; }
+  .line { grid-template-columns: 1fr 10rem; }
   /* 最長一行含縮排約 14.3 字寬，不可折行 */
   .words blockquote { font-size: clamp(1.75rem, 6.1cqw, 3.5rem); }
   .words span:nth-child(2) { margin-left: 2em; }
@@ -407,7 +402,7 @@ footer .road { position: static; margin: 2.5rem calc(var(--gutter) * -1) 1.25rem
   .fine { display: flex; justify-content: space-between; }
 }
 
-@container (min-width: 64rem) {
+@container (min-width: 66rem) {
   .contact {
     grid-template-columns: auto minmax(0, 35rem);
     justify-content: space-between;
@@ -415,5 +410,5 @@ footer .road { position: static; margin: 2.5rem calc(var(--gutter) * -1) 1.25rem
     gap: clamp(3rem, 8cqw, 8rem);
   }
   h2 { font-size: clamp(2.5rem, 4.6cqw, 3.75rem); }
-  .sprig { top: -1rem; right: -1rem; width: clamp(22rem, calc(41cqw - 10.8rem), 34rem); transform: rotate(-24deg) translateX(-100%) scaleX(-1); transform-origin: 100% 0; }
+  .sprig { top: -1rem; right: -1rem; width: clamp(18.5rem, calc(41cqw - 14.3rem), 34rem); transform: rotate(-24deg) translateX(-100%) scaleX(-1); transform-origin: 100% 0; }
 }
