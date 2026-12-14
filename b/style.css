@@ -1,0 +1,300 @@
+/* B 夜行
+   夜路的每一層都用 --u 當單位：1u 約等於實際的 1 公分，車長 480u。
+   會動的元素只改 transform 與 opacity，不使用 filter 或混色模式。 */
+
+:root {
+  --night: #07130f;
+  --pine: #0d1c16;
+  --haze: #2c4f40;
+  --lamp: #f3b36a;
+  --glow: #ffd9a0;
+  --text: #efe9dc;
+  --soft: #b3c1b5;
+  --gutter: clamp(22px, 5.5vw, 88px);
+  --lap: 6s;                       /* 兩盞路燈之間的時間，車身反光跟著它走 */
+  --sans: "Chiron GoRound TC", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--night);
+  font: 300 1rem/1.8 var(--sans);
+  letter-spacing: .04em;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, dl, dd, figure, blockquote { margin: 0; font-weight: inherit; }
+h1 span, h2 span, blockquote span, dd span, .line p span, .closing span { display: inline-block; }
+a { color: inherit; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--glow); outline-offset: 4px; border-radius: 6px; }
+main:focus { outline: none; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; z-index: 9; left: 12px; top: -80px; padding: 8px 18px; border-radius: 99px; background: var(--glow); color: #1d1408; }
+.skip:focus { top: 12px; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 8px 30px;
+  border: 0; border-radius: 99px;
+  background: var(--lamp); color: #1d1408;
+  font: 500 1.0625rem/1.4 var(--sans); letter-spacing: .08em; text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { background: var(--glow); }
+.button:active { transform: translateY(1px); }
+
+/* ---------- 第一個畫面 ---------- */
+
+.hero {
+  container-type: size;
+  position: relative;
+  height: 100vh; height: 100svh;
+  min-height: 580px; max-height: 1400px;
+  overflow: hidden;
+}
+.scene {
+  --u: clamp(.62px, min(.2px + .085cqi, .135cqh), 1.5px);
+  --base: max(146px, 18cqh);                       /* 輪胎著地的高度 */
+  --far: calc(var(--base) + var(--u) * 64);        /* 對向路緣的高度 */
+  --car-x: clamp(14px, 38cqi - 90px, 900px);
+  position: absolute; inset: 0;
+  background: linear-gradient(#050f0b, #0a1d16 34%, #17362b 62%, #3b5a45 80%);
+}
+.scene > * { position: absolute; }
+
+.sky { inset: 0 0 auto; width: 100%; height: 60%; }
+.stars { fill: none; stroke: #dfe6dc; stroke-width: 1.6; stroke-linecap: round; opacity: .42; }
+.ridge { left: 50%; bottom: calc(var(--far) + var(--u) * 88); width: max(100%, var(--u) * 1600); transform: translateX(-50%); height: calc(var(--u) * 250); }
+
+.haze { left: 0; right: 0; bottom: calc(var(--far) + var(--u) * 84); height: calc(var(--u) * 150); background: radial-gradient(ellipse 62% 100% at 60% 100%, rgb(240 176 106 / .34), rgb(150 150 100 / .12) 55%, transparent); }
+
+.strip { left: 0; overflow: hidden; will-change: transform; }
+.town {
+  bottom: calc(var(--far) - var(--u) * 4);
+  width: calc(100% + var(--u) * 1600); height: calc(var(--u) * 200);
+  animation: town 150s linear infinite;
+}
+.dots { fill: none; stroke-width: 2.6; stroke-linecap: round; }
+.streaks { fill: none; stroke-width: 2.4; }
+@keyframes town { to { transform: translate3d(calc(var(--u) * -1600), 0, 0); } }
+
+.road {
+  inset: auto 0 0; height: var(--far);
+  background: linear-gradient(#1c2f27, #13241d 22%, #0c1a15 55%, var(--night) 92%);
+}
+.bank {
+  bottom: calc(var(--far) - var(--u) * 120);
+  width: calc(100% + var(--u) * 2880); height: calc(var(--u) * 450);
+  transform: translate3d(calc(var(--car-x) - var(--u) * 960), 0, 0);
+  animation: bank calc(var(--lap) * 2) linear infinite;
+}
+@keyframes bank { to { transform: translate3d(calc(var(--car-x) - var(--u) * 2880), 0, 0); } }
+
+.dashes {
+  left: 0; bottom: calc(var(--base) + var(--u) * 35);
+  width: calc(100% + var(--u) * 300); height: max(2px, var(--u) * 3);
+  background: repeating-linear-gradient(90deg, #d9ac6a 0 calc(var(--u) * 110), transparent 0 calc(var(--u) * 300));
+  opacity: .5;
+  will-change: transform;
+  animation: dashes 1.5s linear infinite;
+}
+@keyframes dashes { to { transform: translate3d(calc(var(--u) * -300), 0, 0); } }
+.edge { left: 0; right: 0; bottom: calc(var(--base) - var(--u) * 34); height: max(2px, var(--u) * 4); background: #dfe6dc; opacity: .2; }
+
+.car { left: var(--car-x); bottom: var(--base); width: calc(var(--u) * 480); height: calc(var(--u) * 150); }
+.car > *, .body > * { position: absolute; }
+.body { inset: 0; animation: ride 4s ease-in-out infinite alternate; will-change: transform; }
+@keyframes ride { to { transform: translate3d(0, calc(var(--u) * 1.6), 0); } }
+.shell { overflow: visible; }
+.shell, .lit { inset: 0; width: 100%; height: 100%; }
+.car-floor { left: calc(var(--u) * -160); bottom: calc(var(--u) * -92); width: calc(var(--u) * 1080); height: calc(var(--u) * 130); }
+.beam { left: calc(var(--u) * 460); top: calc(var(--u) * 35); width: calc(var(--u) * 440); height: calc(var(--u) * 130); }
+.glow { left: calc(var(--u) * 416); top: calc(var(--u) * 42); width: calc(var(--u) * 80); height: calc(var(--u) * 80); opacity: .85; }
+.wheel { bottom: calc(var(--u) * -1); width: calc(var(--u) * 71); height: calc(var(--u) * 71); will-change: transform; animation: spin 1.05s linear infinite; }
+.wheel-rear { left: calc(var(--u) * 72.5); }
+.wheel-front { left: calc(var(--u) * 357.5); }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.lit { opacity: 0; will-change: opacity; animation: var(--lap) linear infinite; }
+.lit-front { opacity: 1; animation-name: lit-front; }
+.lit-mid { opacity: .4; animation-name: lit-mid; }
+.lit-rear { animation-name: lit-rear; }
+@keyframes lit-front { 0%, 100% { opacity: 1; } 17% { opacity: .35; } 28%, 80% { opacity: 0; } }
+@keyframes lit-mid { 0%, 100% { opacity: .4; } 17% { opacity: 1; } 34% { opacity: .25; } 45%, 90% { opacity: 0; } }
+@keyframes lit-rear { 0%, 5% { opacity: 0; } 17% { opacity: .3; } 34% { opacity: 1; } 54%, 100% { opacity: 0; } }
+
+/* 一開始比較暗，像剛轉進有路燈的路 */
+.dusk { inset: 0; background: var(--night); opacity: 0; pointer-events: none; animation: dusk 2.4s ease-out; }
+@keyframes dusk { from { opacity: .82; } }
+
+.bar { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 14px var(--gutter); }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.bar a:hover { text-decoration: underline; text-underline-offset: .5em; text-decoration-thickness: 1px; }
+.brand { font-size: 1.125rem; font-weight: 400; letter-spacing: .14em; }
+.bar nav { display: flex; gap: 26px; }
+
+.title { position: relative; padding: 3cqh var(--gutter) 0; }
+h1 { font-size: clamp(3.9rem, 19.4cqi, 5.6rem); font-weight: 200; line-height: 1.22; letter-spacing: .04em; margin-left: -.05em; }
+h1 span { display: block; }
+
+.kerb {
+  position: absolute; inset: auto 0 0;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px;
+  padding: 0 var(--gutter) 18px;
+}
+.kerb p { flex: 1 0 100%; font-size: 1.0625rem; letter-spacing: .12em; }
+.still {
+  margin-left: auto; min-height: 44px; padding: 0 2px;
+  border: 0; background: none; color: var(--soft);
+  font: 300 .9375rem/1 var(--sans); letter-spacing: .08em; cursor: pointer;
+}
+.still:hover { color: var(--text); }
+
+@container (min-width: 620px) {
+  h1 { font-size: max(min(10cqi, 5.7rem), min(7.2cqi, 8.6rem)); }
+  h1 span { display: inline; }
+  .kerb { gap: 32px; padding-bottom: 36px; }
+  .kerb p { flex: 0 1 auto; font-size: 1.25rem; }
+}
+
+/* ---------- 車內 ---------- */
+
+.cabin {
+  --c: clamp(.66px, .42px + .06vw, 1.3px);
+  position: relative; overflow: hidden;
+  background: var(--night);
+}
+.words {
+  position: relative;
+  padding: clamp(84px, 13vw, 168px) var(--gutter) clamp(52px, 6vw, 84px);
+  background: radial-gradient(ellipse 50% 48% at 50% 50%, rgb(255 217 160 / .13), rgb(255 217 160 / .05) 50%, transparent), linear-gradient(var(--night), #0d1c16);
+}
+blockquote, .words figcaption { width: fit-content; margin-inline: auto; }
+blockquote { font-size: clamp(1.78rem, 1.1rem + 2.9vw, 3.5rem); font-weight: 200; line-height: 1.72; letter-spacing: .05em; }
+blockquote span { display: block; }
+.words figcaption { margin-top: 20px; color: var(--soft); letter-spacing: .14em; }
+
+.front { position: relative; height: calc(var(--c) * 560); }
+.front > * { position: absolute; }
+.view, .frame { inset: 0; width: 100%; height: 100%; }
+.ahead {
+  left: 50%; top: 0; width: calc(var(--c) * 1340); height: calc(var(--c) * 370);
+  margin-left: calc(var(--c) * -670); overflow: hidden;
+  perspective: calc(var(--c) * 300); perspective-origin: 50% calc(var(--c) * 264);
+}
+.ahead i { position: absolute; will-change: transform; }
+.post {
+  --x: 420;
+  left: 50%; top: calc(var(--c) * -146);
+  width: calc(var(--c) * 160); height: calc(var(--c) * 520); margin-left: calc(var(--c) * -80);
+  background:
+    radial-gradient(circle calc(var(--c) * 80) at 50% calc(var(--c) * 80), #fff1d6 5%, rgb(255 201 136 / .5) 12%, rgb(243 168 92 / .16) 38%, transparent 98%),
+    linear-gradient(#8a6f4b, #22352c 60%) 50% calc(var(--c) * 80) / calc(var(--c) * 5) 100% no-repeat;
+  transform: translate3d(calc(var(--c) * var(--x)), 0, calc(var(--c) * (-900 * var(--n) - 300)));
+  animation: post calc(var(--lap) * 3) linear infinite;
+  animation-delay: calc(var(--lap) * (var(--n) - 2.8));
+}
+.post.l { --x: -560; }
+@keyframes post {
+  0% { opacity: 0; transform: translate3d(calc(var(--c) * var(--x)), 0, calc(var(--c) * -4200)); }
+  14% { opacity: 1; }
+  100% { opacity: 1; transform: translate3d(calc(var(--c) * var(--x)), 0, calc(var(--c) * 240)); }
+}
+.lane {
+  left: 50%; top: calc(var(--c) * 374); width: calc(var(--c) * 12); height: calc(var(--c) * 3600);
+  margin-left: calc(var(--c) * -150);
+  transform-origin: 50% 0;
+  background: repeating-linear-gradient(#e0b473 0 calc(var(--c) * 110), transparent 0 calc(var(--c) * 300));
+  opacity: .7;
+  transform: rotateX(-90deg) translate3d(0, calc(var(--c) * -300), 0);
+  animation: lane 2s linear infinite;
+}
+@keyframes lane { from { transform: rotateX(-90deg) translate3d(0, 0, 0); } }
+
+.blink {
+  left: 50%; top: calc(var(--c) * 66); width: calc(var(--c) * 120); height: calc(var(--c) * 32); margin-left: calc(var(--c) * -60);
+  opacity: 0; animation: blink 7s linear infinite;
+}
+@keyframes blink { 0%, 93.9% { opacity: 0; } 94%, 96% { opacity: 1; } 96.1%, 100% { opacity: 0; } }
+
+.seats {
+  position: relative;
+  display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--c) * 150 - 40px);
+  width: min(100%, 1180px); margin: calc(var(--c) * -96) auto 0; padding-inline: clamp(10px, 4vw, 48px);
+}
+.seat {
+  position: relative;
+  padding: clamp(40px, 5.4vw, 76px) clamp(16px, 4vw, 60px) clamp(48px, 6vw, 84px);
+  border-radius: clamp(38px, 6vw, 84px) clamp(38px, 6vw, 84px) 0 0 / clamp(54px, 8vw, 110px) clamp(54px, 8vw, 110px) 0 0;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .34), transparent 13%, transparent 87%, rgb(0 0 0 / .34)),
+    linear-gradient(#20382e, #14271f 34%, #0d1c16 72%, var(--night));
+  box-shadow: inset 0 1.5px 0 #5b7263;
+}
+/* 頭枕 */
+.seat::before {
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: calc(100% + var(--c) * 14);
+  width: calc(var(--c) * 176); height: calc(var(--c) * 92); margin-left: calc(var(--c) * -88);
+  border-radius: calc(var(--c) * 40) calc(var(--c) * 40) calc(var(--c) * 26) calc(var(--c) * 26);
+  background: linear-gradient(#263f34, #12241c); box-shadow: inset 0 1.5px 0 #5b7263;
+}
+.seat::after {
+  content: ""; position: absolute; z-index: -1; left: 50%; bottom: calc(100% - 4px);
+  width: calc(var(--c) * 70); height: calc(var(--c) * 24); margin-left: calc(var(--c) * -35);
+  border: solid #6f8376; border-width: 0 calc(var(--c) * 5);
+}
+.seats { z-index: 0; }
+.driver { position: absolute; z-index: -2; left: 50%; bottom: calc(100% - var(--c) * 34); width: calc(var(--c) * 240); height: calc(var(--c) * 218); margin-left: calc(var(--c) * -132); }
+.seat dl { display: grid; gap: clamp(34px, 4.4vw, 60px); max-width: 21rem; margin-inline: auto; }
+dt { font-size: clamp(1.4rem, 1.02rem + 1.6vw, 2.35rem); font-weight: 200; line-height: 1.4; letter-spacing: .06em; white-space: nowrap; }
+dd { margin-top: 6px; color: #c6d1c7; font-size: clamp(.9375rem, .88rem + .26vw, 1.125rem); line-height: 1.75; letter-spacing: .03em; }
+.console, .water { position: absolute; z-index: -1; left: 50%; width: calc(var(--c) * 112); margin-left: calc(var(--c) * -56); }
+.console { top: calc(var(--c) * 110); bottom: 0; border-radius: 12px 12px 0 0; background: linear-gradient(#1a2f26, #0d1c16 40%, var(--night)); box-shadow: inset 0 1.5px 0 #4d6355; }
+.water { top: calc(var(--c) * 12); }
+.sweep {
+  position: absolute; inset: calc(var(--c) * -10) 0 0; pointer-events: none; opacity: .3; will-change: opacity;
+  background: radial-gradient(ellipse 34% 48% at 66% 48%, rgb(255 201 136 / .17), transparent);
+  animation: sweep calc(var(--lap) / 2) ease-in-out infinite alternate;
+}
+@keyframes sweep { from { opacity: .05; } to { opacity: 1; } }
+
+/* ---------- 預約 ---------- */
+
+.booking { padding: clamp(96px, 13vw, 176px) var(--gutter) clamp(88px, 11vw, 150px); }
+.booking > * { max-width: 1240px; }
+h2:not(.vh) { font-size: clamp(2.3rem, 1.3rem + 4.2vw, 4.6rem); font-weight: 200; line-height: 1.42; letter-spacing: .04em; }
+.booking h2 span:nth-child(2) { margin-right: .1em; }
+.ways { display: grid; gap: 64px; margin-top: clamp(56px, 7vw, 96px); }
+h3 { color: var(--soft); font-size: 1.0625rem; letter-spacing: .1em; }
+.number { margin-top: 4px; font-size: clamp(2.2rem, 11.2vw, 3.9rem); font-weight: 200; line-height: 1.3; letter-spacing: .01em; white-space: nowrap; color: var(--glow); }
+.line { display: flex; flex-wrap: wrap; gap: 32px 44px; align-items: flex-start; }
+.line-text { flex: 1 1 240px; }
+.line-text p { max-width: 17em; margin-top: 8px; font-size: 1.125rem; }
+.line-text .button { margin-top: 22px; }
+.line-text .told { min-height: 1.8em; margin-top: 12px; color: var(--soft); font-size: .9375rem; }
+.qr { flex: none; padding: 10px 10px 8px; border-radius: 14px; background: #fff; color: #1d2a24; text-align: center; }
+.qr img { display: block; width: 168px; height: 168px; }
+.qr figcaption { font-weight: 400; font-size: .9375rem; line-height: 1.6; }
+
+@media (min-width: 900px) {
+  .ways { grid-template-columns: 1fr 1.25fr; gap: 72px; align-items: start; }
+  .line { flex-wrap: nowrap; }
+}
+
+/* ---------- 到家 ---------- */
+
+.home { position: relative; overflow: hidden; background: linear-gradient(var(--night), #17352a 78%); text-align: center; }
+.closing { padding: clamp(56px, 8vw, 110px) var(--gutter) clamp(44px, 5vw, 72px); font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.5rem); font-weight: 200; line-height: 1.7; letter-spacing: .06em; }
+.street { width: 100%; height: clamp(250px, 26vw, 420px); }
+
+/* ---------- 停下動畫 ---------- */
+
+.away, .away *, .stopped .scene *, .stopped .cabin * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scene *, .cabin * { animation: none !important; }
+  .still { display: none; }
+}
